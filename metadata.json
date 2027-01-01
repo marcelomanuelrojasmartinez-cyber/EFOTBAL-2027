@@ -1,0 +1,6 @@
+{
+  "name": "Estadio Total 3D",
+  "description": "Juego de fútbol 3D 11 vs 11 realista con física avanzada de balón, modo carrera de mánager, mercado de fichajes y multijugador online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

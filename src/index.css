@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-pitch-deep: #06090e;
+  --surface-obsidian: rgba(10, 14, 20, 0.92);
+  --surface-carbon: #0e131b;
+  --border-hairline: rgba(255, 255, 255, 0.13);
+  --fc-volt: #00ff85;
+  --fc-volt-dim: #00d46e;
+  --fc-cyan: #24d8ff;
+  --fc-coral: #ff385c;
+  --fc-gold: #ffd447;
+  --text-primary: #f7faff;
+  --text-muted: #98a6b8;
+}
+
+html, body, #root {
+  width: 100%; height: 100%; margin: 0; padding: 0;
+  background-color: var(--bg-pitch-deep); color: var(--text-primary);
+  font-family: var(--font-sans); overscroll-behavior: none;
+}
+.font-display { font-family: var(--font-display); }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* FC 26 signature chamfered geometry (no blur, fast GPU/SwiftShader rendering) */
+.fc-cut {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.fc-cut-sm {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+.fc-cut-tr {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+/* FC 26 Menu Primary & Secondary interactive rows */
+.fc-nav-primary {
+  position: relative; overflow: hidden;
+  background: linear-gradient(100deg, #00ff85 0%, #10f095 62%, #00d174 100%);
+  color: #050d0a;
+  box-shadow: 0 10px 30px rgba(0, 255, 133, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 160ms ease;
+}
+.fc-nav-primary:hover {
+  transform: translateX(6px) scale(1.015);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 36px rgba(0, 255, 133, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.fc-nav-primary:active { transform: translateX(2px) scale(0.99); }
+
+.fc-nav-item {
+  position: relative; overflow: hidden;
+  background: rgba(11, 16, 24, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #eef3fa;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease;
+}
+.fc-nav-item::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: #00ff85; transform: scaleY(0); transform-origin: center;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fc-nav-item:hover {
+  transform: translateX(6px);
+  background: rgba(19, 27, 38, 0.96);
+  border-color: rgba(0, 255, 133, 0.55);
+}
+.fc-nav-item:hover::before { transform: scaleY(1); }
+.fc-nav-item:active { transform: translateX(2px) scale(0.99); }
+
+/* Keep legacy helper aliases updated to FC 26 style so any shared hubs look unified */
+.ef-btn-skew {
+  position: relative; overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
+}
+.ef-btn-skew > .ef-btn-unskew { transform: none; }
+.ef-btn-skew:hover { transform: translateY(-1px) scale(1.015); filter: brightness(1.08); }
+.ef-btn-skew:active { transform: scale(0.985); }
+
+.ef-btn-green {
+  background: linear-gradient(100deg, #00ff85 0%, #0de888 100%);
+  color: #05110c;
+  box-shadow: 0 0 24px rgba(0, 255, 133, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.ef-btn-blue {
+  background: #141b24;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f8ff;
+}
+.ef-btn-cta-blue {
+  background: linear-gradient(100deg, #00ff85 0%, #00dc75 100%);
+  color: #05110c;
+  box-shadow: 0 0 28px rgba(0, 255, 133, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* FC 26 Team Matchday Panels */
+.fc-card-home {
+  background: linear-gradient(145deg, rgba(8, 16, 22, 0.94) 0%, rgba(7, 22, 20, 0.92) 60%, rgba(9, 14, 20, 0.95) 100%);
+  border: 1px solid rgba(0, 255, 133, 0.48);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 255, 133, 0.12), inset 0 1px 0 rgba(0, 255, 133, 0.28);
+}
+.fc-card-away {
+  background: linear-gradient(215deg, rgba(22, 10, 15, 0.94) 0%, rgba(28, 11, 18, 0.92) 60%, rgba(12, 12, 18, 0.95) 100%);
+  border: 1px solid rgba(255, 56, 92, 0.52);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 56, 92, 0.14), inset 0 1px 0 rgba(255, 120, 145, 0.28);
+}
+.ef-panel-blue {
+  background: linear-gradient(145deg, rgba(8, 16, 22, 0.94) 0%, rgba(7, 22, 20, 0.92) 100%);
+  border: 1px solid rgba(0, 255, 133, 0.48);
+}
+.ef-panel-red {
+  background: linear-gradient(215deg, rgba(22, 10, 15, 0.94) 0%, rgba(28, 11, 18, 0.92) 100%);
+  border: 1px solid rgba(255, 56, 92, 0.52);
+}
+
+/* Subtle diagonal geometric pattern overlay matching FC 26 editorial aesthetic */
+.fc-mesh-pattern {
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(-55deg, rgba(0, 255, 133, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes efVsPulse {
+  0%, 100% { transform: scale(1) skewX(-6deg); filter: drop-shadow(0 0 14px rgba(0, 255, 133, 0.55)); }
+  50% { transform: scale(1.06) skewX(-6deg); filter: drop-shadow(0 0 24px rgba(0, 255, 133, 0.85)); }
+}
+.ef-vs-anim { animation: efVsPulse 2.6s ease-in-out infinite; }
+
+@keyframes efPopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ef-pop-in { animation: efPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes efTeamFlash {
+  0% { opacity: 0.9; transform: scale(0.985); }
+  100% { opacity: 0; transform: scale(1.03); }
+}
+.ef-flash-home {
+  background: radial-gradient(circle at 50% 42%, rgba(0, 229, 160, 0.42) 0%, rgba(14, 165, 233, 0.24) 48%, transparent 74%);
+  animation: efTeamFlash 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.ef-flash-away {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 56, 92, 0.42) 0%, rgba(220, 38, 38, 0.24) 48%, transparent 74%);
+  animation: efTeamFlash 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes efCrestSwap {
+  0% { opacity: 0.35; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.ef-crest-swap {
+  animation: efCrestSwap 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fc-select-card-home {
+  background: linear-gradient(155deg, rgba(6, 20, 32, 0.78) 0%, rgba(7, 22, 26, 0.74) 55%, rgba(8, 12, 20, 0.86) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.62), 0 0 32px rgba(0, 229, 160, 0.14), inset 0 1px 0 rgba(125, 211, 252, 0.42);
+}
+.fc-select-card-away {
+  background: linear-gradient(205deg, rgba(32, 9, 16, 0.78) 0%, rgba(26, 10, 18, 0.74) 55%, rgba(12, 10, 18, 0.86) 100%);
+  border: 1px solid rgba(255, 56, 92, 0.58);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.62), 0 0 32px rgba(255, 56, 92, 0.16), inset 0 1px 0 rgba(253, 164, 175, 0.4);
+}
+.fc-select-plate {
+  background: rgba(8, 13, 21, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@keyframes efVsGlow {
+  0%, 100% {
+    transform: scale(1) skewX(-6deg);
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.5)) drop-shadow(0 0 22px rgba(255, 56, 92, 0.35));
+  }
+  50% {
+    transform: scale(1.07) skewX(-6deg);
+    filter: drop-shadow(0 0 22px rgba(0, 255, 133, 0.7)) drop-shadow(0 0 32px rgba(255, 56, 92, 0.55));
+  }
+}
+.ef-vs-clash { animation: efVsGlow 2.4s ease-in-out infinite; }
+
+.scroll-sleek::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-sleek::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+.scroll-sleek::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+.scroll-sleek::-webkit-scrollbar-thumb:hover { background: rgba(0, 255, 133, 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .ef-vs-anim, .ef-vs-clash, .ef-flash-home, .ef-flash-away, .ef-crest-swap { animation: none !important; }
+}
